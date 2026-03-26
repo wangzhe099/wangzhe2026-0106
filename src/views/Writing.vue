@@ -1,28 +1,73 @@
 <template>
   <div class="writing-page">
-    <section class="page-hero">
+    <!-- 标题区 -->
+    <section class="writing-hero">
       <div class="container">
-        <h1>短文写作</h1>
-        <p>用简短的文字，记录思考与洞察</p>
+        <h1><span>短文写作</span></h1>
+        <p class="hero-subtitle">先从"烂"的开始</p>
       </div>
     </section>
 
-    <section class="page-content">
+    <!-- 两列方块 -->
+    <section class="writing-cards-section">
       <div class="container">
-        <div class="writing-list">
-          <div class="writing-item card" v-for="item in writings" :key="item.title">
-            <div class="writing-date">
-              <div class="date-day">{{ item.day }}</div>
-              <div class="date-month">{{ item.month }}</div>
-            </div>
-            <div class="writing-body">
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.content }}</p>
-              <div class="writing-tags">
-                <el-tag v-for="tag in item.tags" :key="tag" size="small" type="info">{{ tag }}</el-tag>
-              </div>
+        <div class="writing-cards">
+          <div class="writing-card">
+            <h2 class="card-title">📝 什么是短文写作？</h2>
+            <div class="card-content">
+              <p>用最少的字，把一件事说明白。</p>
+              <p>不需要华丽词汇，不追求长篇大论，</p>
+              <p>只有一个标准——<strong>对方听懂了</strong>。</p>
             </div>
           </div>
+
+          <div class="writing-card">
+            <h2 class="card-title">🎯 短文写作的要领</h2>
+            <div class="card-content">
+              <p>文字简洁有力，逻辑可以复制，方法能够落地。</p>
+              <p>不需要天赋，不需要文笔，</p>
+              <p><strong>普通人照着做，也能拿到结果</strong>。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三格图片框 -->
+    <section class="writing-images-section">
+      <div class="container">
+        <div class="writing-images">
+          <div class="writing-img-box">
+            <img src="/images/writing-1.jpg.png" alt="打卡截图1" />
+          </div>
+          <div class="writing-img-box">
+            <img src="/images/writing-2.jpg.png" alt="打卡截图2" />
+          </div>
+          <div class="writing-img-box">
+            <img src="/images/writing-3.jpg.png" alt="打卡截图3" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下方链接区 -->
+    <section class="writing-links-section">
+      <div class="container">
+        <div class="writing-links">
+          <a
+            href="https://wx.zsxq.com/mweb/views/checkins/checkin.html?group_id=15555225415882&checkin_id=5458225824"
+            class="link-button"
+            target="_blank"
+          >
+            短文写作打卡挑战
+          </a>
+          <a
+            href="https://wx.zsxq.com/mweb/views/checkins/checkin.html?group_id=15555225415882&checkin_id=8421552152"
+            class="link-button"
+            target="_blank"
+          >
+            微信读书输出
+          </a>
         </div>
       </div>
     </section>
@@ -30,150 +75,196 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-
-interface Writing {
-  day: string
-  month: string
-  title: string
-  content: string
-  tags: string[]
-}
-
-const writings = ref<Writing[]>([
-  {
-    day: '20',
-    month: '3月',
-    title: '关于坚持这件小事',
-    content: '很多人问我怎么做到持续输出的，其实答案很简单——把它变成习惯，而不是任务。当你不再纠结"今天写不写"的时候，坚持就自然发生了。',
-    tags: ['思考', '成长']
-  },
-  {
-    day: '18',
-    month: '3月',
-    title: 'AI不会取代你，但会用AI的人会',
-    content: '这句话说了很久了，但真正付诸行动的人还是少数。关键不是学多少工具，而是改变思维方式——遇到问题先想：AI能不能帮我更快地完成？',
-    tags: ['AI', '认知']
-  },
-  {
-    day: '15',
-    month: '3月',
-    title: '个人品牌的本质是信任',
-    content: '你不需要完美，你需要真实。人们追随的不是一个人设，而是一个活生生的、有温度的人。分享你的成功，也分享你的失败。',
-    tags: ['个人品牌', '认知']
-  },
-  {
-    day: '10',
-    month: '3月',
-    title: '做减法的智慧',
-    content: '知识太多，工具太多，机会太多——反而让人焦虑。试着砍掉80%的信息源，专注在20%真正重要的事情上。你会发现效率反而提升了。',
-    tags: ['效率', '思考']
-  },
-  {
-    day: '05',
-    month: '3月',
-    title: '社群的本质是连接',
-    content: '一个好的社群，不是有多少人，而是有多少人真正产生了连接。质量永远大于数量。花时间经营深度关系，比追求粉丝数有价值得多。',
-    tags: ['社群', '认知']
-  }
-])
+// 无需额外逻辑，纯展示页面
 </script>
 
 <style scoped>
-.page-hero {
-  background: linear-gradient(135deg, #28a745, #1e7e34);
+/* ===== Hero Section ===== */
+.writing-hero {
+  background: linear-gradient(135deg, #007bff 0%, #0056b3 50%, #003d80 100%);
   color: #fff;
-  padding: 60px 0;
+  padding: 100px 24px 80px;
   text-align: center;
 }
 
-.page-hero h1 {
-  font-size: 36px;
+.writing-hero h1 {
+  font-size: 42px;
   font-weight: 800;
   margin-bottom: 12px;
 }
 
-.page-hero p {
-  font-size: 18px;
-  opacity: 0.85;
+.writing-hero h1 span {
+  display: inline-block;
+  border-bottom: 4px solid #ffd700;
+  padding-bottom: 6px;
 }
 
-.page-content {
-  padding: 60px 0;
+.hero-subtitle {
+  font-size: 22px;
+  opacity: 0.9;
+  margin-top: 16px;
+  font-weight: 500;
 }
 
-.writing-list {
-  max-width: 800px;
+/* ===== Two Cards Section ===== */
+.writing-cards-section {
+  background: #fff;
+  padding: 60px 24px;
+}
+
+.writing-cards {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.writing-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px 36px;
+  border-left: 4px solid #007bff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.writing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 123, 255, 0.15);
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 24px;
+}
+
+.card-content {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.95;
+}
+
+.card-content p {
+  margin-bottom: 12px;
+}
+
+.card-content p:last-child {
+  margin-bottom: 0;
+}
+
+.card-content strong {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* ===== Three Images Section ===== */
+.writing-images-section {
+  background: #f8f9fa;
+  padding: 60px 24px;
+}
+
+.writing-images {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.writing-img-box {
+  background: #fff;
+  border-radius: 12px;
+  border: 2px dashed #ccc;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.writing-img-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+
+/* ===== Links Section ===== */
+.writing-links-section {
+  background: #fff;
+  padding: 40px 24px 80px;
+}
+
+.writing-links {
+  max-width: 1100px;
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.writing-item {
-  display: flex;
   gap: 24px;
-  padding: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
-.writing-date {
-  flex-shrink: 0;
-  width: 60px;
-  text-align: center;
-  border-right: 2px solid #007bff;
-  padding-right: 20px;
-}
-
-.date-day {
-  font-size: 28px;
-  font-weight: 800;
-  color: #007bff;
-  line-height: 1;
-}
-
-.date-month {
-  font-size: 13px;
-  color: #999;
-  margin-top: 4px;
-}
-
-.writing-body {
-  flex: 1;
-}
-
-.writing-body h3 {
-  font-size: 18px;
-  margin-bottom: 10px;
-  color: #333;
-}
-
-.writing-body p {
+.link-button {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #007fff;
+  color: #fff;
+  border-radius: 6px;
   font-size: 15px;
-  color: #555;
-  line-height: 1.8;
-  margin-bottom: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
 }
 
-.writing-tags {
-  display: flex;
-  gap: 8px;
+.link-button:hover {
+  background: #0052cc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 127, 255, 0.3);
 }
 
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .writing-item {
+  .writing-hero {
+    padding: 60px 20px 40px;
+  }
+
+  .writing-hero h1 {
+    font-size: 28px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .writing-cards-section,
+  .writing-images-section {
+    padding: 40px 16px;
+  }
+
+  .writing-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .writing-card {
+    padding: 28px 20px;
+  }
+
+  .writing-images {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .writing-links {
     flex-direction: column;
     gap: 12px;
   }
 
-  .writing-date {
-    border-right: none;
-    border-bottom: 2px solid #007bff;
-    padding-right: 0;
-    padding-bottom: 10px;
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-    width: auto;
+  .link-button {
+    width: 100%;
+    text-align: center;
   }
 }
 </style>
